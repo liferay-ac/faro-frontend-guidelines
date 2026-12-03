@@ -9,9 +9,12 @@ revisions:
   - date: 2026-12-03
     by: AI (Claude)
     change: "Drafted from the proposed rules, keeping only what an outside source settles and leaving out every point that has an open question"
+  - date: 2026-12-03
+    by: AI (Claude)
+    change: "Added a section for conventions the code already follows, starting with kebab-case directories, from Drew Hoffer"
 ---
 
-Every proposed rule mixes two kinds of statement: things a library's docs, a spec or the language already decide, and things the team still has to choose. This page lists only the first kind. Each line names the source that settles it and the proposed rule it comes from, so it can be checked in a minute. Anything a rule lists under Open questions is left out.
+Every proposed rule mixes two kinds of statement: things a library's docs, a spec or the language already decide, and things the team still has to choose. This page lists only the first kind, plus the few conventions the code already follows everywhere. Each line names the source that settles it and the proposed rule it comes from, so it can be checked in a minute. Anything a rule lists under Open questions is left out.
 
 ## Testing
 
@@ -57,6 +60,12 @@ Every proposed rule mixes two kinds of statement: things a library's docs, a spe
 
 - **Never declare a component inside another component's body.** React sees a new component type on every render, so it remounts the child and loses its state. Sources: [React, nesting and organizing components](https://react.dev/learn/your-first-component#nesting-and-organizing-components), [`react/no-unstable-nested-components`](https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-unstable-nested-components.md). From `component-one-per-file`.
 
+## Conventions the code already follows
+
+These aren't settled by an outside source; the code is the evidence. Each holds across all of `osb-faro-web/src/main/js` today.
+
+- **Directories are kebab case**: `3rd-party-connector`, `data-sources`, `event-analysis`. The only exceptions are names that come from tools: Jest's `__tests__`, `__mocks__` and `__snapshots__`, and mock folders named after scoped npm packages (`@liferay`, `@react-dnd`). Files are named differently, after what they export (`ConnectorAuth.tsx`, `useCampaign.ts`), so this is about directories only. Checked by listing every directory name under `src/main/js` on 2026-12-03.
+
 ## Left out on purpose
 
-These are team choices, not facts a source decides, so they stay in their proposed rules: one component per file, hooks returning objects, one query or mutation per file, the shared `test/render`, what `test/setup.js` may hold, the Language rules (case-insensitive matching, Title Case with verbs), deleting styling-class assertions, the console allowlist, skipped tests, and how many assertions belong inside a `waitFor`.
+These are team choices, not facts a source decides, so they stay in their proposed rules: one component per file, hooks returning objects, one query or mutation per file, the shared `test/render`, what `test/setup.js` may hold, the Language rules (case-insensitive matching, Title Case with verbs), deleting styling-class assertions, the console allowlist, skipped tests, plural domain directories (`dir-plural-domains`: four domains are still singular), and how many assertions belong inside a `waitFor`.
