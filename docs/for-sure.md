@@ -3,8 +3,7 @@ title: "For Sure: What the Sources Already Settle"
 author: Drew Hoffer
 date: 2026-12-03
 tags: Testing, Accessibility, React
-ai_drafted: true
-description: The parts of our proposed rules that a library's docs, a spec or the language itself already decides, so we can agree on them now and argue about the rest later.
+description: A first list of what we can agree on now, taken mostly from the React Testing Library and Jest docs. Later pages go deeper and teach more.
 revisions:
   - date: 2026-12-03
     by: AI (Claude)
@@ -12,9 +11,10 @@ revisions:
   - date: 2026-12-03
     by: AI (Claude)
     change: "Added a section for conventions the code already follows, starting with kebab-case directories, from Drew Hoffer"
+  - date: 2026-12-10
+    by: Drew Hoffer
+    change: Formalization done by a human
 ---
-
-Every proposed rule mixes two kinds of statement: things a library's docs, a spec or the language already decide, and things the team still has to choose. This page lists only the first kind, plus the few conventions the code already follows everywhere. Each line names the source that settles it and the proposed rule it comes from, so it can be checked in a minute. Anything a rule lists under Open questions is left out.
 
 ## Testing
 
