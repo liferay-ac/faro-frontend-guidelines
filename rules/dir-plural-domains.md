@@ -4,7 +4,7 @@ status: proposed
 category: Project structure
 description: Each product area under src/main/js is named for the things it holds, in the plural (campaigns, contacts, segments), the way fragments/ already names them.
 enforced_by: Code review
-ai_drafted: true
+ai_drafted: false
 author: Drew Hoffer
 date: 2026-12-03
 revisions:
